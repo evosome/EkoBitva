@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bcwg0nxfnr5ec"
-path="res://.godot/imported/evosome3d_transparent.png-3ba2a9249395a8a9daf5da424c0fbb64.ctex"
+uid="uid://c1o868kqsyc28"
+path="res://.godot/imported/logo512.png-5c3ccda35a67d9cdcc3282c36745fdc8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/evosome3d_transparent.png"
-dest_files=["res://.godot/imported/evosome3d_transparent.png-3ba2a9249395a8a9daf5da424c0fbb64.ctex"]
+source_file="res://assets/textures/logotypes/EkoBitva/logo512.png"
+dest_files=["res://.godot/imported/logo512.png-5c3ccda35a67d9cdcc3282c36745fdc8.ctex"]
 
 [params]
 

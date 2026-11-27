@@ -2,8 +2,7 @@
 
 [ext_resource type="Theme" uid="uid://c3glnbum080au" path="res://resources/themes/EkoBitvaTheme.tres" id="1_ksij3"]
 [ext_resource type="Script" uid="uid://djkblkaitfysg" path="res://src/singleplayer/screens/roadmap_generation_screen.gd" id="2_ksij3"]
-[ext_resource type="Texture2D" uid="uid://c1o868kqsyc28" path="res://assets/textures/logo512.png" id="3_s1of1"]
-[ext_resource type="Texture2D" uid="uid://c35g2olitjdfi" path="res://assets/textures/evosome3d.png" id="4_7leqw"]
+[ext_resource type="Texture2D" uid="uid://c1o868kqsyc28" path="res://assets/textures/logotypes/EkoBitva/logo512.png" id="3_s1of1"]
 
 [sub_resource type="Gradient" id="Gradient_trlpq"]
 offsets = PackedFloat32Array(0, 0.61904764)
@@ -157,19 +156,6 @@ custom_minimum_size = Vector2(0, 16)
 layout_mode = 2
 step = 1.0
 show_percentage = false
-
-[node name="Content__Footer" type="HBoxContainer" parent="UI/_Margin/Content" unique_id=652097774]
-custom_minimum_size = Vector2(0, 48)
-layout_mode = 2
-
-[node name="Footer__Authors" type="HBoxContainer" parent="UI/_Margin/Content/Content__Footer" unique_id=1388414161]
-layout_mode = 2
-
-[node name="Author__Evosome" type="TextureRect" parent="UI/_Margin/Content/Content__Footer/Footer__Authors" unique_id=1548601095]
-layout_mode = 2
-texture = ExtResource("4_7leqw")
-expand_mode = 3
-stretch_mode = 5
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=586628299]
 libraries/ = SubResource("AnimationLibrary_s1of1")

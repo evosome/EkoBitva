@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c35g2olitjdfi"
-path="res://.godot/imported/evosome3d.png-5eb8d891fa519ab5c600626fbf51579c.ctex"
+uid="uid://dc12d1fo7iuuh"
+path="res://.godot/imported/cropped-novapark_logo.webp-64a1e876a3fd97cbc40732fba1b4baa9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/evosome3d.png"
-dest_files=["res://.godot/imported/evosome3d.png-5eb8d891fa519ab5c600626fbf51579c.ctex"]
+source_file="res://assets/textures/logotypes/NOVApark/cropped-novapark_logo.webp"
+dest_files=["res://.godot/imported/cropped-novapark_logo.webp-64a1e876a3fd97cbc40732fba1b4baa9.ctex"]
 
 [params]
 

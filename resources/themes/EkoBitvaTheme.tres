@@ -1,6 +1,6 @@
 [gd_resource type="Theme" format=3 uid="uid://c3glnbum080au"]
 
-[ext_resource type="FontFile" uid="uid://cspmaq1gkpt32" path="res://assets/legal/fonts/CHAOS16.otf" id="1_bjmo7"]
+[ext_resource type="FontFile" uid="uid://d2u17si7jof5q" path="res://assets/legal/fonts/BalsamiqSans/BalsamiqSans-Regular.ttf" id="1_hhxhc"]
 [ext_resource type="Texture2D" uid="uid://bj8vyic3mrhep" path="res://assets/textures/ui/panel_container_background.png" id="2_5elws"]
 [ext_resource type="Texture2D" uid="uid://bkdrjv3uv6as" path="res://assets/legal/textures/Basic Pixel Health bar and Scroll bar/All.png" id="2_sin6b"]
 [ext_resource type="Texture2D" uid="uid://blifvv354iqrx" path="res://assets/textures/ui/treasure/treasure_bag_background.png" id="3_2tnqe"]
@@ -142,7 +142,7 @@ texture_margin_bottom = 8.0
 
 [resource]
 Button/font_sizes/font_size = 16
-Button/fonts/font = ExtResource("1_bjmo7")
+Button/fonts/font = ExtResource("1_hhxhc")
 Button__AnswerVariantButton/base_type = &"Button"
 Button__AnswerVariantButton/colors/font_color = Color(0.29219002, 0.29219005, 0.29219002, 1)
 Button__AnswerVariantButton/font_sizes/font_size = 32
@@ -150,14 +150,14 @@ Button__AnswerVariantButton/styles/disabled = SubResource("StyleBoxTexture_h5g1y
 Button__AnswerVariantButton/styles/hover = SubResource("StyleBoxTexture_ryd14")
 Button__AnswerVariantButton/styles/normal = SubResource("StyleBoxTexture_gvsh2")
 Label/font_sizes/font_size = 16
-Label/fonts/font = ExtResource("1_bjmo7")
+Label/fonts/font = ExtResource("1_hhxhc")
 Label__Header32/base_type = &"Label"
 Label__Header32/font_sizes/font_size = 32
-Label__Header32/fonts/font = ExtResource("1_bjmo7")
+Label__Header32/fonts/font = ExtResource("1_hhxhc")
 Label__Header40/base_type = &"Label"
 Label__Header40/colors/font_color = Color(0, 0, 0, 1)
 Label__Header40/font_sizes/font_size = 40
-Label__Header40/fonts/font = ExtResource("1_bjmo7")
+Label__Header40/fonts/font = ExtResource("1_hhxhc")
 PanelContainer/styles/panel = SubResource("StyleBoxTexture_2yn4s")
 PanelContainer__ItemCell/base_type = &"PanelContainer"
 PanelContainer__ItemCell/styles/panel = SubResource("StyleBoxTexture_n1p4c")
@@ -167,15 +167,15 @@ Panel__ItemCell/base_type = &"Panel"
 Panel__ItemCell/styles/panel = SubResource("StyleBoxTexture_e1ogq")
 ProgressBar/colors/font_color = Color(0.95, 0.95, 0.95, 1)
 ProgressBar/font_sizes/font_size = 16
-ProgressBar/fonts/font = ExtResource("1_bjmo7")
+ProgressBar/fonts/font = ExtResource("1_hhxhc")
 ProgressBar/styles/background = SubResource("StyleBoxTexture_2tnqe")
 ProgressBar/styles/fill = SubResource("StyleBoxTexture_sin6b")
 TabBar/font_sizes/font_size = 16
-TabBar/fonts/font = ExtResource("1_bjmo7")
+TabBar/fonts/font = ExtResource("1_hhxhc")
 TabContainer/colors/font_selected_color = Color(0, 0, 0, 1)
 TabContainer/constants/tab_separation = -4
 TabContainer/font_sizes/font_size = 24
-TabContainer/fonts/font = ExtResource("1_bjmo7")
+TabContainer/fonts/font = ExtResource("1_hhxhc")
 TabContainer/styles/panel = SubResource("StyleBoxTexture_hhxhc")
 TabContainer/styles/tab_hovered = SubResource("StyleBoxTexture_arte6")
 TabContainer/styles/tab_selected = SubResource("StyleBoxTexture_vsgru")
