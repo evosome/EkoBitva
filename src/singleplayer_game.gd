@@ -10,7 +10,8 @@ const LOADING_SCREEN_NAME = "LoadingScreen"
 
 #region fields
 
-var _context: GameContext
+var _config: GameConfig
+var _navigation: NavigationManager
 
 #endregion
 
@@ -18,7 +19,11 @@ var _context: GameContext
 #region builtins
 
 func _ready() -> void:
-	_context = GameContext.bootstrap(self)
-	_context.navigation.switch_to(LOADING_SCREEN_NAME, Screen.Context.new(_context))
+	_config = GameConfig.new()
+	_navigation = NavigationManager.new(self)
+	_navigation.switch_to(
+		LOADING_SCREEN_NAME,
+		Screen.Context.new(_navigation, _config)
+	)
 
 #endregion

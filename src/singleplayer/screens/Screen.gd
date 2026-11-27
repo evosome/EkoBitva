@@ -71,12 +71,15 @@ func exit() -> void:
 #region inner classes
 
 ## Base context, passed into every screen by `NavigationManager`.
-## It gives the presenter access to the composition root managers.
+## It gives the presenter access to the navigation and the game
+## configuration; every core service is reached through autoloads.
 class Context extends RefCounted:
 
-	var game: GameContext
+	var navigation: NavigationManager
+	var config: GameConfig
 
-	func _init(game: GameContext = null) -> void:
-		self.game = game
+	func _init(navigation: NavigationManager = null, config: GameConfig = null) -> void:
+		self.navigation = navigation
+		self.config = config
 
 #endregion

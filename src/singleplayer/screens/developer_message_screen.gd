@@ -7,7 +7,8 @@ class_name DeveloperMessageScreen extends Screen
 
 @export var continue_button: Button
 
-var _game: GameContext
+var _navigation: NavigationManager
+var _config: GameConfig
 
 #endregion
 
@@ -23,7 +24,8 @@ func _ready() -> void:
 #region screen
 
 func on_enter(ctx) -> void:
-	_game = ctx.game
+	_navigation = ctx.navigation
+	_config = ctx.config
 
 
 func on_exit() -> void:
@@ -35,6 +37,9 @@ func on_exit() -> void:
 #region event handlers
 
 func _on_continue_button_pressed() -> void:
-	_game.navigation.switch_to("RoadmapGenerationScreen", Screen.Context.new(_game))
+	_navigation.switch_to(
+		"RoadmapGenerationScreen",
+		Screen.Context.new(_navigation, _config)
+	)
 
 #endregion

@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bm74qmiy2mrtu" path="res://src/round/round_info.gd" id="1_mp5hq"]
 [ext_resource type="Script" uid="uid://balkf4qojhffe" path="res://src/round/round_sequencer.gd" id="2_6x80i"]
-[ext_resource type="Script" uid="uid://dpkac3o5r5r88" path="res://src/characters/character_type.gd" id="2_konkt"]
+[ext_resource type="Script" uid="uid://dpkac3o5r5r88" path="res://src/core/character/types/character_type.gd" id="2_konkt"]
 [ext_resource type="Resource" uid="uid://c7qw6pbma82ka" path="res://resources/questions/test_simple_questions.tres" id="2_r1scm"]
-[ext_resource type="Script" uid="uid://cggrs2kdxihw1" path="res://src/items/accessory_type.gd" id="3_r1scm"]
+[ext_resource type="Script" uid="uid://cggrs2kdxihw1" path="res://src/core/item/types/accessory_type.gd" id="3_r1scm"]
 [ext_resource type="Resource" uid="uid://3xd21ycfi340" path="res://resources/items/types/icebox.tres" id="5_y7x52"]
 
 [sub_resource type="Resource" id="Resource_konkt"]

@@ -1,5 +1,5 @@
 ## Presenter of the new game generation screen. It starts the session
-## through `SessionManager` and just keeps the animation playing while
+## through `SessionSystem` and just keeps the animation playing while
 ## the game world is being built.
 class_name RoadmapGenerationScreen extends Screen
 
@@ -17,10 +17,17 @@ func on_enter(ctx) -> void:
 
 	_animation_player.play("loading_anim")
 
-	ctx.game.session.start_new_game()
+	SessionSystem.start_new_game(
+		ctx.config.character_type,
+		ctx.config.collect_fish_types(),
+		ctx.config.generation_info
+	)
 
 	await _animation_player.animation_finished
-	ctx.game.navigation.switch_to("LevelSelectionScreen", Screen.Context.new(ctx.game))
+	ctx.navigation.switch_to(
+		"LevelSelectionScreen",
+		Screen.Context.new(ctx.navigation, ctx.config)
+	)
 
 
 func on_exit() -> void:

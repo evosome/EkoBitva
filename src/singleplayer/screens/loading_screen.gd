@@ -15,7 +15,10 @@ class_name LoadingScreen extends Screen
 func on_enter(ctx) -> void:
 	_animation_player.play("loading_anim")
 	await _animation_player.animation_finished
-	ctx.game.navigation.switch_to("DeveloperMessageScreen", Screen.Context.new(ctx.game))
+	ctx.navigation.switch_to(
+		"DeveloperMessageScreen",
+		Screen.Context.new(ctx.navigation, ctx.config)
+	)
 
 
 func on_exit() -> void:

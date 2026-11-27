@@ -1,5 +1,6 @@
-## Presenter of the level selection screen. It mirrors the roadmap and the
-## player session into passive views and forwards level choice to managers.
+## Presenter of the level selection screen. It renders the roadmap and
+## the player session from snapshots only and forwards the player's
+## choices as commands to the core systems.
 class_name LevelSelectionScreen extends Screen
 
 
@@ -8,17 +9,16 @@ class_name LevelSelectionScreen extends Screen
 @export var _roadmap_container: Node
 @export var _player_info_container: Node
 
-var _game: GameContext
-var _session: PlayerSession
+var _navigation: NavigationManager
+var _config: GameConfig
 
 var _roadmap_ui: RoadmapUI
 var _player_info_ui: PlayerInfoUI
 var _inventory_ui: InventoryUI
 var _fishtiary_ui: FishtiaryUI
 
-var _level_tree: LevelTree
-var _nodes_by_id: Dictionary[StringName, LevelTree.LevelNode] = {}
-var _node_state_handlers: Dictionary[StringName, Callable] = {}
+var _node_ids: Dictionary[StringName, int] = {}
+var _unlocked_ids: Dictionary[StringName, bool] = {}
 
 #endregion
 
@@ -26,20 +26,21 @@ var _node_state_handlers: Dictionary[StringName, Callable] = {}
 #region screen
 
 func on_enter(ctx) -> void:
+	_navigation = ctx.navigation
+	_config = ctx.config
 
-	_game = ctx.game
-	_session = _game.session.session()
-
-	if !_session:
+	var snapshot = SessionSystem.snapshot()
+	if !snapshot:
 		push_error("There is no active session to select level from")
 		return
 
-	_setup_player_info_view()
-	_setup_roadmap_view()
+	_setup_player_info_view(snapshot)
+	_setup_roadmap_view(snapshot)
+	_connect_systems()
 
 
 func on_exit() -> void:
-	_disconnect_model_signals()
+	_disconnect_systems()
 	_free_views()
 
 #endregion
@@ -47,87 +48,103 @@ func on_exit() -> void:
 
 #region private (roadmap)
 
-func _setup_roadmap_view() -> void:
+func _setup_roadmap_view(session: PlayerSession.Snapshot) -> void:
 
 	_roadmap_ui = RoadmapUI.make()
 	_roadmap_container.add_child(_roadmap_ui)
 	_roadmap_ui.icon_selected.connect(_on_icon_selected)
 
-	_level_tree = _session.get_roadmap().get_level_tree()
-	_level_tree.node_added.connect(_on_level_node_added)
-	_draw_node(_level_tree.get_root(), null)
+	var root = session.roadmap.root
+	if root:
+		_draw_node(root, null)
+		var first_unlocked = _find_first_unlocked(root)
+		if first_unlocked:
+			_roadmap_ui.zoom_to(first_unlocked.position)
 
-	var first_unlocked = _game.roadmap.find_first_unlocked_node()
-	if first_unlocked:
-		_roadmap_ui.zoom_to(first_unlocked.get_position())
 
-
-func _draw_node(node: LevelTree.LevelNode, parent: LevelTree.LevelNode) -> void:
-
-	if !node:
-		return
+func _draw_node(node, parent) -> void:
 
 	_add_node(node)
 
 	if parent:
-		_roadmap_ui.add_level_line(ViewDataFactory.level_line(node, parent))
+		_roadmap_ui.add_level_line(ViewDataFactory.level_line(parent, node))
 
-	for child in node.get_children():
+	for child in node.children:
 		_draw_node(child, node)
 
 
-func _add_node(node: LevelTree.LevelNode) -> void:
-	var data = ViewDataFactory.level_node(node)
-	var handler = _on_node_state_changed.bind(node)
-	_nodes_by_id[data.id] = node
-	_node_state_handlers[data.id] = handler
-	node.state_changed.connect(handler)
+func _add_node(snapshot: LevelTree.LevelNode.Snapshot) -> void:
+	var data = ViewDataFactory.level_node(snapshot)
+	_node_ids[data.id] = snapshot.node_id
+	_unlocked_ids[data.id] = snapshot.state == LevelTree.NodeStates.UNLOCKED
 	_roadmap_ui.add_level_node(data)
+
+
+func _find_first_unlocked(node):
+	if node.state == LevelTree.NodeStates.UNLOCKED:
+		return node
+
+	for child in node.children:
+		var found = _find_first_unlocked(child)
+		if found:
+			return found
+
+	return null
 
 #endregion
 
 
 #region private (player info)
 
-func _setup_player_info_view() -> void:
+func _setup_player_info_view(session: PlayerSession.Snapshot) -> void:
 
 	_player_info_ui = PlayerInfoUI.make()
 	_player_info_container.add_child(_player_info_ui)
 
-	var character_type = _session.get_character_type()
-	_player_info_ui.set_character_name(character_type.name)
-	_player_info_ui.set_character_icon(character_type.icon)
+	_player_info_ui.set_character_name(session.character_name)
+	_player_info_ui.set_character_icon(session.character_icon)
 
-	_setup_inventory_view()
-	_setup_fishtiary_view()
+	_setup_inventory_view(session.inventory)
+	_setup_fishtiary_view(session.fishtiary)
 
 
-func _setup_inventory_view() -> void:
+func _setup_inventory_view(inventory: Inventory.Snapshot) -> void:
 
 	_inventory_ui = InventoryUI.make()
 	_player_info_ui.inventory_container().add_child(_inventory_ui)
 	_inventory_ui.fill_slots(Inventory.DEFAULT_SIZE)
-	_render_inventory()
-
-	_session.get_inventory().accessory_added.connect(_on_accessory_added)
-	_session.get_inventory().accessory_removed.connect(_on_accessory_removed)
+	_render_inventory(inventory)
 
 
-func _setup_fishtiary_view() -> void:
+func _setup_fishtiary_view(fishtiary: Fishtiary.Snapshot) -> void:
 
 	_fishtiary_ui = FishtiaryUI.make()
 	_player_info_ui.fishtiary_container().add_child(_fishtiary_ui)
 
-	for entry in _session.get_fishtiary().get_entries():
+	for entry in fishtiary.entries:
 		_fishtiary_ui.add_entry(ViewDataFactory.fish_entry(entry))
 
-	_session.get_fishtiary().entry_unlocked.connect(_on_entry_unlocked)
 
-
-func _render_inventory() -> void:
-	var items = ViewDataFactory.inventory(_session.get_inventory())
+func _render_inventory(inventory: Inventory.Snapshot) -> void:
+	var items = ViewDataFactory.inventory(inventory)
 	for index in _inventory_ui.get_slots():
 		_inventory_ui.set_item(index, items[index] if index < items.size() else null)
+
+#endregion
+
+
+#region private (systems)
+
+func _connect_systems() -> void:
+	RoadmapSystem.node_state_changed.connect(_on_node_state_changed)
+	LootSystem.inventory_changed.connect(_on_inventory_changed)
+	SessionSystem.fishtiary_entry_unlocked.connect(_on_entry_unlocked)
+
+
+func _disconnect_systems() -> void:
+	RoadmapSystem.node_state_changed.disconnect(_on_node_state_changed)
+	LootSystem.inventory_changed.disconnect(_on_inventory_changed)
+	SessionSystem.fishtiary_entry_unlocked.disconnect(_on_entry_unlocked)
 
 #endregion
 
@@ -136,58 +153,36 @@ func _render_inventory() -> void:
 
 func _on_icon_selected(id: StringName) -> void:
 
-	var node = _nodes_by_id.get(id)
-	if !node or !node.is_unlocked():
+	if !_unlocked_ids.get(id, false):
 		return
 
-	var level = node.get_level()
-	var battle = _game.start_battle(level)
-	_game.navigation.switch_to("BattleScreen", BattleScreen.Context.new(_game, battle))
+	var node_id = _node_ids.get(id, null)
+	if node_id == null:
+		return
+
+	_navigation.switch_to(
+		"BattleScreen",
+		BattleScreen.Context.new(_navigation, _config, node_id)
+	)
 
 
-func _on_level_node_added(node: LevelTree.LevelNode, parent: LevelTree.LevelNode) -> void:
-	_add_node(node)
-	if parent:
-		_roadmap_ui.add_level_line(ViewDataFactory.level_line(node, parent))
+func _on_node_state_changed(snapshot: LevelTree.LevelNode.Snapshot) -> void:
+	var id = ViewDataFactory.node_id(snapshot)
+	_roadmap_ui.set_level_node_state(id, ViewDataFactory.node_state(snapshot.state))
+	_unlocked_ids[id] = snapshot.state == LevelTree.NodeStates.UNLOCKED
 
 
-func _on_node_state_changed(_state: LevelTree.NodeStates, node: LevelTree.LevelNode) -> void:
-	_roadmap_ui.set_level_node_state(ViewDataFactory.node_id(node), ViewDataFactory.node_state(node))
+func _on_inventory_changed(snapshot: Inventory.Snapshot) -> void:
+	_render_inventory(snapshot)
 
 
-func _on_accessory_added(accessory: Accessory, index: int) -> void:
-	_inventory_ui.set_item(index, ViewDataFactory.item_of(accessory))
-
-
-func _on_accessory_removed(_accessory: Accessory, index: int) -> void:
-	_inventory_ui.clear_item(index)
-
-
-func _on_entry_unlocked(entry: Fishtiary.Entry) -> void:
-	var fish_type = entry.get_fish_type()
-	_fishtiary_ui.set_entry_unlocked(ViewDataFactory.resource_id(fish_type), fish_type.name)
+func _on_entry_unlocked(snapshot: Fishtiary.Entry.Snapshot) -> void:
+	_fishtiary_ui.set_entry_unlocked(&"%d" % snapshot.entry_id, snapshot.name)
 
 #endregion
 
 
 #region private (teardown)
-
-func _disconnect_model_signals() -> void:
-
-	if _level_tree:
-		_level_tree.node_added.disconnect(_on_level_node_added)
-
-	for id in _node_state_handlers.keys():
-		_nodes_by_id[id].state_changed.disconnect(_node_state_handlers[id])
-
-	_nodes_by_id.clear()
-	_node_state_handlers.clear()
-
-	if _session:
-		_session.get_inventory().accessory_added.disconnect(_on_accessory_added)
-		_session.get_inventory().accessory_removed.disconnect(_on_accessory_removed)
-		_session.get_fishtiary().entry_unlocked.disconnect(_on_entry_unlocked)
-
 
 func _free_views() -> void:
 
@@ -201,5 +196,24 @@ func _free_views() -> void:
 
 	_inventory_ui = null
 	_fishtiary_ui = null
+	_node_ids.clear()
+	_unlocked_ids.clear()
+
+#endregion
+
+
+#region inner classes
+
+class Context extends Screen.Context:
+
+	var level_node_id: int
+
+	func _init(
+			navigation: NavigationManager = null,
+			config: GameConfig = null,
+			level_node_id: int = -1
+	) -> void:
+		super(navigation, config)
+		self.level_node_id = level_node_id
 
 #endregion
