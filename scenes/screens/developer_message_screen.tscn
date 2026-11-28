@@ -88,6 +88,6 @@ self_modulate = Color(0.54509807, 0.7490196, 0.9764706, 1)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
-theme_type_variation = &"Button__AnswerVariantButton"
+theme_type_variation = &"BigButton"
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "Пропустить"

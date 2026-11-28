@@ -1,10 +1,24 @@
 [gd_resource type="Resource" script_class="CharacterType" format=3 uid="uid://cruifhqw6ohqc"]
 
+[ext_resource type="Script" uid="uid://4j127h05naw" path="res://src/core/character/types/attack_type.gd" id="1_s2i3a"]
 [ext_resource type="Texture2D" uid="uid://bskt3x8gp4gg2" path="res://assets/legal/textures/characters/berg_icon.png" id="1_upas0"]
 [ext_resource type="Script" uid="uid://dpkac3o5r5r88" path="res://src/core/character/types/character_type.gd" id="1_vljme"]
+[ext_resource type="Script" uid="uid://c6algrhxdeem0" path="res://src/singleplayer/views/attack/ranged_attack_visual.gd" id="2_iopgy"]
+[ext_resource type="PackedScene" uid="uid://bbr4uyuuya63u" path="res://scenes/characters/berg_character_view.tscn" id="4_q254u"]
+
+[sub_resource type="Resource" id="Resource_iopgy"]
+script = ExtResource("2_iopgy")
+metadata/_custom_type_script = "uid://drq47jk8im8jr"
+
+[sub_resource type="Resource" id="Resource_l228i"]
+script = ExtResource("1_s2i3a")
+visual = SubResource("Resource_iopgy")
+metadata/_custom_type_script = "uid://4j127h05naw"
 
 [resource]
 script = ExtResource("1_vljme")
 icon = ExtResource("1_upas0")
 name = "Берг"
+attack_type = SubResource("Resource_l228i")
+packed_scene = ExtResource("4_q254u")
 metadata/_custom_type_script = "uid://dpkac3o5r5r88"

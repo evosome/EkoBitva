@@ -49,9 +49,11 @@ func apply_level_result(node_id: int, result: LevelResult) -> void:
 		if entry:
 			fishtiary_entry_unlocked.emit(entry.get_snapshot())
 
+	var is_win = result.is_win()
 	var level = RoadmapSystem.find_level_by_node_id(session.get_roadmap(), node_id)
-	if level:
-		session.add_level_result(level, result)
+	session.add_level_result(level, result)
+	
+	if level and is_win:
 		RoadmapSystem.mark_level_passed(session.get_roadmap(), level)
 
 	level_result_applied.emit(level, result)

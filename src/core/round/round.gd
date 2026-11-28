@@ -4,14 +4,6 @@
 class_name Round extends RefCounted
 
 
-#region constants
-
-## How many questions a player must answer to finish a round
-const QUESTIONS_PER_ROUND = 3
-
-#endregion
-
-
 #region fields
 
 var _type: RoundType
@@ -56,12 +48,6 @@ func get_current_question() -> Question:
 func get_asked_count() -> int:
 	return _asked_count
 
-func get_questions_total() -> int:
-	return QUESTIONS_PER_ROUND
-
-func is_finished() -> bool:
-	return _asked_count >= QUESTIONS_PER_ROUND
-
 func has_questions() -> bool:
 	return !_question_types.is_empty()
 
@@ -74,9 +60,6 @@ func has_questions() -> bool:
 ## has no questions left (either the limit is reached or the bank
 ## is empty). Rotates the bank queue like the old pool did.
 func next_question() -> Question:
-	if is_finished() or _question_types.is_empty():
-		_current_question = null
-		return null
 
 	var question_type = _question_types.pop_front()
 	_question_types.push_back(question_type)
@@ -107,7 +90,6 @@ class Snapshot extends RefCounted:
 	var tier: int
 	var is_boss: bool
 	var enemy: Character.Snapshot
-	var questions_total: int
 	var questions_answered: int
 	var has_questions: bool
 
@@ -117,7 +99,6 @@ class Snapshot extends RefCounted:
 		snapshot.tier = round.get_tier()
 		snapshot.is_boss = round.get_type().is_boss()
 		snapshot.enemy = round.get_enemy_character().get_snapshot()
-		snapshot.questions_total = round.get_questions_total()
 		snapshot.questions_answered = round.get_asked_count()
 		snapshot.has_questions = round.has_questions()
 		return snapshot

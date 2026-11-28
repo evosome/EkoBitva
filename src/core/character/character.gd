@@ -107,6 +107,8 @@ class Snapshot extends RefCounted:
 	var health: int
 	var max_health: int
 	var is_alive: bool
+	var attack_type: AttackType
+	var packed_scene: PackedScene
 
 	static func of(character: Character) -> Snapshot:
 		var snapshot = Snapshot.new()
@@ -117,6 +119,8 @@ class Snapshot extends RefCounted:
 		snapshot.health = character.get_health()
 		snapshot.max_health = character.get_max_health()
 		snapshot.is_alive = character.is_alive()
+		snapshot.attack_type = character.get_type().attack_type
+		snapshot.packed_scene = character.get_type().packed_scene
 		return snapshot
 
 #endregion

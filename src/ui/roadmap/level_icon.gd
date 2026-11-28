@@ -48,6 +48,8 @@ func _ready() -> void:
 		set_icon(_pending_icon)
 
 	set_state(_pending_state)
+	
+	scale = Vector2.ONE * 2
 
 #endregion
 

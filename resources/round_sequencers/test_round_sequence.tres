@@ -4,8 +4,8 @@
 [ext_resource type="Resource" uid="uid://c7qw6pbma82ka" path="res://resources/questions/test_simple_questions.tres" id="2_5xadb"]
 [ext_resource type="Script" uid="uid://dpkac3o5r5r88" path="res://src/core/character/types/character_type.gd" id="2_mf700"]
 [ext_resource type="Script" uid="uid://dq2sj10h5cjgj" path="res://src/core/round/types/array_round_sequence.gd" id="2_wex0l"]
-[ext_resource type="Resource" uid="uid://cruifhqw6ohqc" path="res://resources/character_types/berg_character_type.tres" id="3_anel5"]
 [ext_resource type="Script" uid="uid://cggrs2kdxihw1" path="res://src/core/item/types/accessory_type.gd" id="4_5xadb"]
+[ext_resource type="Resource" uid="uid://bniumj17kk7m6" path="res://resources/character_types/goo_character_type.tres" id="4_guuh5"]
 [ext_resource type="Texture2D" uid="uid://dxgu78xdo0sbg" path="res://assets/legal/textures/Bagatan_Tsuri_rel_2023-01-12/materials/bobber.png" id="5_anel5"]
 
 [sub_resource type="Resource" id="Resource_guuh5"]
@@ -15,14 +15,28 @@ metadata/_custom_type_script = "uid://cggrs2kdxihw1"
 
 [sub_resource type="Resource" id="Resource_kiu01"]
 script = ExtResource("1_jcdoh")
-possible_enemy_types = Array[ExtResource("2_mf700")]([ExtResource("3_anel5")])
+possible_enemy_types = Array[ExtResource("2_mf700")]([ExtResource("4_guuh5")])
 possible_loot = Array[ExtResource("4_5xadb")]([SubResource("Resource_guuh5")])
-base_gold = 1200
+base_gold = 100
+associated_question_bank = ExtResource("2_5xadb")
+metadata/_custom_type_script = "uid://ysvykky8qrvs"
+
+[sub_resource type="Resource" id="Resource_5xadb"]
+script = ExtResource("1_jcdoh")
+possible_enemy_types = Array[ExtResource("2_mf700")]([ExtResource("4_guuh5")])
+base_gold = 200
+associated_question_bank = ExtResource("2_5xadb")
+metadata/_custom_type_script = "uid://ysvykky8qrvs"
+
+[sub_resource type="Resource" id="Resource_lgfgx"]
+script = ExtResource("1_jcdoh")
+possible_enemy_types = Array[ExtResource("2_mf700")]([ExtResource("4_guuh5")])
+base_gold = 500
 battle_type = 1
 associated_question_bank = ExtResource("2_5xadb")
 metadata/_custom_type_script = "uid://ysvykky8qrvs"
 
 [resource]
 script = ExtResource("2_wex0l")
-_ordered_round_types = Array[ExtResource("1_jcdoh")]([SubResource("Resource_kiu01")])
+_ordered_round_types = Array[ExtResource("1_jcdoh")]([SubResource("Resource_kiu01"), SubResource("Resource_5xadb"), SubResource("Resource_lgfgx")])
 metadata/_custom_type_script = "uid://dq2sj10h5cjgj"

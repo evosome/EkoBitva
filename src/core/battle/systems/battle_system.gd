@@ -134,9 +134,19 @@ func submit_answer(variant_idx: int) -> void:
 
 
 ## Called by the presenter once the answer result has been shown.
-## Applies damage and moves the attempt to the next question,
-## next round or to the finish.
+## Convenience wrapper: resolves the outcome and advances right away.
+## Presenters that animate the outcome use `resolve_outcome()` and
+## `advance()` with the animation awaited in between.
 func presentation_finished() -> void:
+	resolve_outcome()
+	advance()
+
+
+## Applies the consequences of the resolved answer: computes the
+## target, deals the damage and emits `damage_applied`. Stops there:
+## the presenter is free to play the attack animation and only then
+## calls `advance()`.
+func resolve_outcome() -> void:
 	var attempt = BattleStore.get_current()
 	if !attempt or !attempt.has_pending_result():
 		return
@@ -153,7 +163,19 @@ func presentation_finished() -> void:
 		victim = attempt.get_player_character()
 
 	victim.take_damage(amount)
+	attempt.mark_outcome_resolved()
 	damage_applied.emit(target, amount, victim.get_snapshot())
+
+
+## Moves the attempt to the next question, next round or to finish.
+## Only valid right after `resolve_outcome()`.
+func advance() -> void:
+	var attempt = BattleStore.get_current()
+	if !attempt or !attempt.consume_outcome_resolved():
+		push_error("Unable to advance: there is no resolved outcome waiting")
+		return
+
+	var round = attempt.current_round()
 
 	if !round.get_enemy_character().is_alive():
 		_finish_round(attempt, round)
@@ -189,6 +211,7 @@ func _present_question(attempt: LevelAttempt, round: Round) -> void:
 		_finish_round(attempt, round)
 		return
 
+	attempt.mark_awaiting_answer()
 	question_presented.emit(question.get_snapshot(), round.get_asked_count())
 
 func _finish_round(attempt: LevelAttempt, round: Round) -> void:

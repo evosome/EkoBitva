@@ -36,5 +36,6 @@ func _install() -> void:
 				instance = entry_instance,
 				id = id
 			}))
+	print_debug("=== End of Registration ===")
 
 #endregion

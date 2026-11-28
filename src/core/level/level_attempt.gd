@@ -31,6 +31,7 @@ var _treasure_bag: TreasureBag
 
 var _phase: Phases = Phases.PREPARING
 var _pending_result: AnswerResult
+var _outcome_resolved: bool = false
 var _level_result: LevelResult
 
 #endregion
@@ -128,13 +129,33 @@ func accept_answer(result: AnswerResult) -> bool:
 	return true
 
 
-## Consumes the stored answer once the presentation is done.
+## Consumes the stored answer once the presenter asks for its
+## consequences. The phase stays `SHOWING_RESULT` until a fresh
+## question is actually shown, so no answer can slip in between
+## the outcome resolution and the presentation advance.
 func take_pending_result() -> AnswerResult:
 	var result = _pending_result
 	_pending_result = null
+	return result
+
+
+## Marks that the consequences of the consumed answer (damage)
+## have been applied; `consume_outcome_resolved` guards the advance.
+func mark_outcome_resolved() -> void:
+	_outcome_resolved = true
+
+
+## Returns true exactly once per resolved outcome.
+func consume_outcome_resolved() -> bool:
+	var resolved = _outcome_resolved
+	_outcome_resolved = false
+	return resolved
+
+
+## Puts the attempt back to waiting once the next question is shown.
+func mark_awaiting_answer() -> void:
 	if !is_over():
 		_phase = Phases.AWAITING_ANSWER
-	return result
 
 
 func add_treasure(treasure: Treasure) -> void:

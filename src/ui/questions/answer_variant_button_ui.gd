@@ -21,9 +21,9 @@ enum ValidationFlags {
 
 #region constants
 
-const COLOR_CORRECT: Color = Color.GREEN
-const COLOR_INCORRECT: Color = Color.RED
-const COLOR_DEFAULT: Color = Color.BLUE
+const COLOR_CORRECT: String = &"AnswerButton__Correct"
+const COLOR_INCORRECT: String = &"AnswerButton__Incorrect"
+const COLOR_DEFAULT: String = &"AnswerButton__Default"
 
 const VALIDATION_COLOR_MAP: Dictionary = {
 	ValidationFlags.CORRECT: COLOR_CORRECT,
@@ -67,8 +67,8 @@ func _set_variant_text(variant: String) -> void:
 #region private
 
 func _update_button_color_by(validation: ValidationFlags) -> void:
-	var color = VALIDATION_COLOR_MAP.get(validation, COLOR_DEFAULT)
-	modulate = color
+	var theme_variant_ = VALIDATION_COLOR_MAP.get(validation, COLOR_DEFAULT)
+	theme_type_variation = theme_variant_
 
 #endregion
 
