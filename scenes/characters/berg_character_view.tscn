@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://bbr4uyuuya63u"]
+
+[ext_resource type="Script" uid="uid://iwhrl0u1pctd" path="res://src/singleplayer/views/character_view.gd" id="1_kus4r"]
+[ext_resource type="Texture2D" uid="uid://v8qckak3rekq" path="res://assets/legal/textures/characters/berg.png" id="2_c7ub8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c7ub8"]
+atlas = ExtResource("2_c7ub8")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j7kl6"]
+atlas = ExtResource("2_c7ub8")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kj0ol"]
+atlas = ExtResource("2_c7ub8")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lx04b"]
+atlas = ExtResource("2_c7ub8")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_183em"]
+atlas = ExtResource("2_c7ub8")
+region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qyy6d"]
+atlas = ExtResource("2_c7ub8")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jq8v1"]
+atlas = ExtResource("2_c7ub8")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dwymp"]
+atlas = ExtResource("2_c7ub8")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h8reu"]
+atlas = ExtResource("2_c7ub8")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kus4r"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c7ub8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j7kl6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kj0ol")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lx04b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_183em")
+}],
+"loop": 0,
+"name": &"Attack",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qyy6d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jq8v1")
+}],
+"loop": 0,
+"name": &"Death",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dwymp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h8reu")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[node name="BergCharacterView" type="Node2D" unique_id=1293764638 node_paths=PackedStringArray("_sprite")]
+scale = Vector2(6, 6)
+script = ExtResource("1_kus4r")
+_sprite = NodePath("AnimatedSprite2D")
+metadata/_custom_type_script = "uid://uwud1g7fcueg"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1271059466]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_kus4r")
+animation = &"Attack"

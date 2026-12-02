@@ -3,11 +3,27 @@ extends Node
 
 #region constants
 
-const LOADING_SCREEN = preload("uid://cw5wch80c5jxi")
+const LOADING_SCREEN_NAME = "LoadingScreen"
 
 #endregion
 
 
+#region fields
+
+var _config: GameConfig
+var _navigation: NavigationManager
+
+#endregion
+
+
+#region builtins
+
 func _ready() -> void:
-	var loading_screen = LOADING_SCREEN.instantiate()
-	loading_screen.enter(self)
+	_config = GameConfig.new()
+	_navigation = NavigationManager.new(self)
+	_navigation.switch_to(
+		LOADING_SCREEN_NAME,
+		Screen.Context.new(_navigation, _config)
+	)
+
+#endregion

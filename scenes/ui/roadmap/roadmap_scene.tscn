@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://lqe63xmn6gst"]
 
 [ext_resource type="Script" uid="uid://chcjnh564vjh8" path="res://src/ui/roadmap/roadmap_scene.gd" id="1_vflp3"]
-[ext_resource type="Script" uid="uid://cb0e8nmbii4p4" path="res://src/roadmap/roadmap_camera.gd" id="2_8iju0"]
+[ext_resource type="Script" uid="uid://cb0e8nmbii4p4" path="res://src/ui/roadmap/roadmap_camera.gd" id="2_8iju0"]
 
 [node name="RoadmapScene" type="Node2D" unique_id=468728465 node_paths=PackedStringArray("_icons_container", "_lines_container", "_roadmap_camera")]
 script = ExtResource("1_vflp3")

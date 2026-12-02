@@ -16,13 +16,18 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 config/name="EkoBitva"
 run/main_scene="uid://bsgw43yxp7afc"
-config/features=PackedStringArray("4.6", "GL Compatibility")
+config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [autoload]
 
-Registry="*res://src/registry/registry.gd"
-Global="*uid://do6hbilulones"
+Registry="*res://src/core/registry/registry.gd"
+SessionStore="*res://src/core/player/stores/session_store.gd"
+BattleStore="*res://src/core/battle/stores/battle_store.gd"
+LootSystem="*res://src/core/treasure/systems/loot_system.gd"
+RoadmapSystem="*res://src/core/roadmap/systems/roadmap_system.gd"
+SessionSystem="*res://src/core/player/systems/session_system.gd"
+BattleSystem="*res://src/core/battle/systems/battle_system.gd"
 
 [display]
 

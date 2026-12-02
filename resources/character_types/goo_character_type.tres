@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CharacterType" format=3 uid="uid://bniumj17kk7m6"]
+
+[ext_resource type="Script" uid="uid://dpkac3o5r5r88" path="res://src/core/character/types/character_type.gd" id="1_h4j4o"]
+[ext_resource type="Script" uid="uid://4j127h05naw" path="res://src/core/character/types/attack_type.gd" id="1_vguh3"]
+[ext_resource type="Script" uid="uid://c6algrhxdeem0" path="res://src/singleplayer/views/attack/ranged_attack_visual.gd" id="2_gchpv"]
+[ext_resource type="PackedScene" uid="uid://b6sp4glweqcr0" path="res://scenes/characters/goo_character_view.tscn" id="3_j1mgb"]
+
+[sub_resource type="Resource" id="Resource_guuh5"]
+script = ExtResource("2_gchpv")
+flight_seconds = 0.5
+bullet_color = Color(0, 0, 0, 1)
+metadata/_custom_type_script = "uid://c6algrhxdeem0"
+
+[sub_resource type="Resource" id="Resource_5xadb"]
+script = ExtResource("1_vguh3")
+visual = SubResource("Resource_guuh5")
+metadata/_custom_type_script = "uid://4j127h05naw"
+
+[resource]
+script = ExtResource("1_h4j4o")
+name = "Мазутень"
+attack_type = SubResource("Resource_5xadb")
+packed_scene = ExtResource("3_j1mgb")
+metadata/_custom_type_script = "uid://dpkac3o5r5r88"

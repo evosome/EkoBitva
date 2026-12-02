@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c8ttfvppl820"]
 
 [ext_resource type="Theme" uid="uid://c3glnbum080au" path="res://resources/themes/EkoBitvaTheme.tres" id="1_e7bav"]
-[ext_resource type="Script" uid="uid://c8f30to0m808o" path="res://src/screens/level_selection_screen.gd" id="2_2jbq8"]
+[ext_resource type="Script" uid="uid://c8f30to0m808o" path="res://src/singleplayer/screens/level_selection_screen.gd" id="2_2jbq8"]
 [ext_resource type="Texture2D" uid="uid://doircmxyv4k20" path="res://assets/legal/textures/roadmap_background.png" id="4_e7bav"]
 
 [node name="LevelSelectionScreen" type="Control" unique_id=11095200 node_paths=PackedStringArray("_roadmap_container", "_player_info_container")]

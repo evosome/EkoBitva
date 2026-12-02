@@ -1,6 +1,6 @@
 [gd_resource type="Theme" format=3 uid="uid://c3glnbum080au"]
 
-[ext_resource type="FontFile" uid="uid://cspmaq1gkpt32" path="res://assets/legal/fonts/CHAOS16.otf" id="1_bjmo7"]
+[ext_resource type="FontFile" uid="uid://d2u17si7jof5q" path="res://assets/legal/fonts/BalsamiqSans/BalsamiqSans-Regular.ttf" id="1_hhxhc"]
 [ext_resource type="Texture2D" uid="uid://bj8vyic3mrhep" path="res://assets/textures/ui/panel_container_background.png" id="2_5elws"]
 [ext_resource type="Texture2D" uid="uid://bkdrjv3uv6as" path="res://assets/legal/textures/Basic Pixel Health bar and Scroll bar/All.png" id="2_sin6b"]
 [ext_resource type="Texture2D" uid="uid://blifvv354iqrx" path="res://assets/textures/ui/treasure/treasure_bag_background.png" id="3_2tnqe"]
@@ -10,6 +10,15 @@
 [ext_resource type="Texture2D" uid="uid://dobmrmmijnry8" path="res://assets/textures/ui/tabcontainer/tab__unselected_background.png" id="6_e1ogq"]
 [ext_resource type="Texture2D" uid="uid://b2qna7g5y55mg" path="res://assets/textures/ui/vscrollbar/vscrollbar__scroll.png" id="9_arte6"]
 [ext_resource type="Texture2D" uid="uid://cpd0gvsbme6di" path="res://assets/textures/ui/vscrollbar/vscrollbar__background.png" id="9_vsgru"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hhxhc"]
+texture = ExtResource("2_5elws")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+region_rect = Rect2(4, 4, 56, 56)
+modulate_color = Color(0, 0.7483158, 0.51922107, 1)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_arte6"]
 load_path = "res://.godot/imported/panel_container_background.png-d3182754368c5af4d7c1426f72e12925.ctex"
@@ -42,6 +51,21 @@ texture_margin_top = 12.0
 texture_margin_right = 12.0
 texture_margin_bottom = 12.0
 region_rect = Rect2(0, 0, 64, 64)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_arte6"]
+texture = ExtResource("2_5elws")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+modulate_color = Color(0.8171254, 1.4920532e-06, 0.45985866, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_psa2o"]
+texture = ExtResource("2_5elws")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2yn4s"]
 texture = ExtResource("2_5elws")
@@ -89,14 +113,14 @@ texture_margin_top = 3.0
 texture_margin_bottom = 3.0
 region_rect = Rect2(1899, 447, 93, 15)
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hhxhc"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_a8f30"]
 texture = ExtResource("5_e1ogq")
 texture_margin_left = 8.0
 texture_margin_top = 8.0
 texture_margin_right = 13.0
 texture_margin_bottom = 13.0
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_arte6"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3d6k0"]
 content_margin_left = 16.0
 content_margin_top = 8.0
 content_margin_right = 16.0
@@ -141,23 +165,39 @@ texture_margin_right = 8.0
 texture_margin_bottom = 8.0
 
 [resource]
+AnswerButton__Correct/base_type = &"Button"
+AnswerButton__Correct/colors/font_color = Color(1, 1, 1, 1)
+AnswerButton__Correct/colors/font_disabled_color = Color(1, 1, 1, 1)
+AnswerButton__Correct/font_sizes/font_size = 32
+AnswerButton__Correct/styles/disabled = SubResource("StyleBoxTexture_hhxhc")
+AnswerButton__Correct/styles/normal = SubResource("StyleBoxTexture_hhxhc")
+AnswerButton__Default/base_type = &"Button"
+AnswerButton__Default/colors/font_color = Color(0, 0, 0, 1)
+AnswerButton__Default/font_sizes/font_size = 32
+AnswerButton__Default/styles/disabled = SubResource("StyleBoxTexture_h5g1y")
+AnswerButton__Default/styles/hover = SubResource("StyleBoxTexture_ryd14")
+AnswerButton__Default/styles/normal = SubResource("StyleBoxTexture_gvsh2")
+AnswerButton__Incorrect/base_type = &"Button"
+AnswerButton__Incorrect/colors/font_color = Color(1, 1, 1, 1)
+AnswerButton__Incorrect/colors/font_disabled_color = Color(1, 1, 1, 1)
+AnswerButton__Incorrect/font_sizes/font_size = 32
+AnswerButton__Incorrect/styles/disabled = SubResource("StyleBoxTexture_arte6")
+AnswerButton__Incorrect/styles/normal = SubResource("StyleBoxTexture_arte6")
+BigButton/base_type = &"Button"
+BigButton/colors/font_color = Color(0, 0, 0, 1)
+BigButton/font_sizes/font_size = 32
+BigButton/styles/normal = SubResource("StyleBoxTexture_psa2o")
 Button/font_sizes/font_size = 16
-Button/fonts/font = ExtResource("1_bjmo7")
-Button__AnswerVariantButton/base_type = &"Button"
-Button__AnswerVariantButton/colors/font_color = Color(0.29219002, 0.29219005, 0.29219002, 1)
-Button__AnswerVariantButton/font_sizes/font_size = 32
-Button__AnswerVariantButton/styles/disabled = SubResource("StyleBoxTexture_h5g1y")
-Button__AnswerVariantButton/styles/hover = SubResource("StyleBoxTexture_ryd14")
-Button__AnswerVariantButton/styles/normal = SubResource("StyleBoxTexture_gvsh2")
+Button/fonts/font = ExtResource("1_hhxhc")
 Label/font_sizes/font_size = 16
-Label/fonts/font = ExtResource("1_bjmo7")
+Label/fonts/font = ExtResource("1_hhxhc")
 Label__Header32/base_type = &"Label"
 Label__Header32/font_sizes/font_size = 32
-Label__Header32/fonts/font = ExtResource("1_bjmo7")
+Label__Header32/fonts/font = ExtResource("1_hhxhc")
 Label__Header40/base_type = &"Label"
 Label__Header40/colors/font_color = Color(0, 0, 0, 1)
 Label__Header40/font_sizes/font_size = 40
-Label__Header40/fonts/font = ExtResource("1_bjmo7")
+Label__Header40/fonts/font = ExtResource("1_hhxhc")
 PanelContainer/styles/panel = SubResource("StyleBoxTexture_2yn4s")
 PanelContainer__ItemCell/base_type = &"PanelContainer"
 PanelContainer__ItemCell/styles/panel = SubResource("StyleBoxTexture_n1p4c")
@@ -167,19 +207,19 @@ Panel__ItemCell/base_type = &"Panel"
 Panel__ItemCell/styles/panel = SubResource("StyleBoxTexture_e1ogq")
 ProgressBar/colors/font_color = Color(0.95, 0.95, 0.95, 1)
 ProgressBar/font_sizes/font_size = 16
-ProgressBar/fonts/font = ExtResource("1_bjmo7")
+ProgressBar/fonts/font = ExtResource("1_hhxhc")
 ProgressBar/styles/background = SubResource("StyleBoxTexture_2tnqe")
 ProgressBar/styles/fill = SubResource("StyleBoxTexture_sin6b")
 TabBar/font_sizes/font_size = 16
-TabBar/fonts/font = ExtResource("1_bjmo7")
+TabBar/fonts/font = ExtResource("1_hhxhc")
 TabContainer/colors/font_selected_color = Color(0, 0, 0, 1)
 TabContainer/constants/tab_separation = -4
 TabContainer/font_sizes/font_size = 24
-TabContainer/fonts/font = ExtResource("1_bjmo7")
-TabContainer/styles/panel = SubResource("StyleBoxTexture_hhxhc")
-TabContainer/styles/tab_hovered = SubResource("StyleBoxTexture_arte6")
+TabContainer/fonts/font = ExtResource("1_hhxhc")
+TabContainer/styles/panel = SubResource("StyleBoxTexture_a8f30")
+TabContainer/styles/tab_hovered = SubResource("StyleBoxTexture_3d6k0")
 TabContainer/styles/tab_selected = SubResource("StyleBoxTexture_vsgru")
-TabContainer/styles/tab_unselected = SubResource("StyleBoxTexture_arte6")
+TabContainer/styles/tab_unselected = SubResource("StyleBoxTexture_3d6k0")
 TreasureBagBackground/base_type = &"PanelContainer"
 TreasureBagBackground/styles/panel = SubResource("StyleBoxTexture_5elws")
 VScrollBar/styles/grabber = SubResource("StyleBoxTexture_whhpc")

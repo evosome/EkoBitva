@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://b7iy3f3ts7mbc"]
 
-[ext_resource type="Script" uid="uid://q2fnjsptbw1p" path="res://src/arenas/arena.gd" id="1_6ptdr"]
+[ext_resource type="Script" uid="uid://0bputpy58kig" path="res://src/singleplayer/views/arena_view.gd" id="1_6ptdr"]
 
-[node name="CommonArena" type="Node2D" unique_id=1039605322 node_paths=PackedStringArray("_player_spawnpoint", "_enemy_spawnpoint", "_characters_container")]
+[node name="CommonArena" type="Node2D" unique_id=1039605322 node_paths=PackedStringArray("_player_spawnpoint", "_enemy_spawnpoint", "_characters_container", "_camera")]
 script = ExtResource("1_6ptdr")
 _player_spawnpoint = NodePath("Spawnpoints/PlayerSpawnpoint")
 _enemy_spawnpoint = NodePath("Spawnpoints/EnemySpawnpoint")
 _characters_container = NodePath("Characters")
+_camera = NodePath("Camera2D")
 metadata/_custom_type_script = "uid://q2fnjsptbw1p"
 
 [node name="_Background" type="Sprite2D" parent="." unique_id=1203829674]
@@ -16,7 +17,10 @@ metadata/_custom_type_script = "uid://q2fnjsptbw1p"
 [node name="Spawnpoints" type="Node" parent="." unique_id=230306339]
 
 [node name="PlayerSpawnpoint" type="Node2D" parent="Spawnpoints" unique_id=1837999506]
-position = Vector2(128, 512)
+position = Vector2(128, 454)
 
 [node name="EnemySpawnpoint" type="Node2D" parent="Spawnpoints" unique_id=1539902424]
-position = Vector2(1024, 512)
+position = Vector2(1024, 454)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=327755094]
+anchor_mode = 0
